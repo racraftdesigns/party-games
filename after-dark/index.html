@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Naughty List: After Dark</title>
+<meta name="theme-color" content="#000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{--r:26px}
+html,body{margin:0;height:100%}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);background-image:var(--pat);background-size:var(--patsize,auto);background-attachment:fixed;transition:background .3s}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 120px;min-height:100%}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(34px,9vw,56px);line-height:.95;margin:6px 0 6px;color:var(--title);text-shadow:0 3px 0 var(--shadow)}
+.kicker{font-weight:900;letter-spacing:.16em;font-size:12px;text-transform:uppercase;color:var(--kicker)}
+.sub{font-weight:700;opacity:.85;margin:0 0 18px;font-size:16px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.iconbtn{width:48px;height:48px;border-radius:16px;background:var(--card);color:var(--cardink);font-size:22px;display:grid;place-items:center;box-shadow:0 4px 0 var(--shadow);flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);color:var(--cardink);border-radius:var(--r);padding:16px 14px;text-align:left;box-shadow:0 6px 0 var(--shadow);min-height:132px;display:flex;flex-direction:column;gap:6px;transition:transform .12s}
+.tile:active{transform:translateY(3px);box-shadow:0 3px 0 var(--shadow)}
+.tile .ic{font-size:34px;line-height:1}
+.tile b{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.1}
+.tile small{font-weight:700;opacity:.7;font-size:13px;line-height:1.25}
+.panel{background:var(--card);color:var(--cardink);border-radius:var(--r);padding:16px;margin-top:16px;box-shadow:0 6px 0 var(--shadow)}
+.panel h3{margin:0 0 8px;font-family:Fraunces,Georgia,serif;font-size:20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.switch{width:58px;height:34px;border-radius:20px;background:#0002;position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003;transition:left .2s}
+.switch.on{background:var(--accent)}
+.switch.on::after{left:28px}
+.teams{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.team{display:flex;align-items:center;gap:8px}
+.team input{flex:1;min-width:0;font:inherit;font-weight:800;border:2px solid #0001;background:#0000000a;border-radius:14px;padding:10px 12px;color:inherit}
+.team .sc{font-weight:900;font-size:20px;min-width:38px;text-align:center}
+.pill{border-radius:14px;padding:10px 14px;font-weight:900;background:#0000000f}
+.btn{border-radius:20px;padding:16px 20px;font-weight:900;font-size:18px;background:var(--accent);color:var(--accentink);box-shadow:0 5px 0 var(--accentdark);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--accentdark)}
+.btn.ghost{background:var(--card);color:var(--cardink);box-shadow:0 5px 0 var(--shadow)}
+.btn.big{width:100%;font-size:20px;padding:18px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.bar .t{flex:1;min-width:0}
+.bar .t b{display:block;font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.05;color:var(--title)}
+.bar .t span{font-weight:800;opacity:.8;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.chip{flex:none;border-radius:999px;padding:8px 14px;font-weight:900;background:var(--card);color:var(--cardink);opacity:.6;box-shadow:0 3px 0 var(--shadow)}
+.chip.cur{opacity:1;outline:3px solid var(--accent)}
+.stage{perspective:1200px}
+.card{background:var(--card);color:var(--cardink);border-radius:32px;padding:30px 24px;min-height:min(56vh,460px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 0 var(--shadow),0 18px 40px #0003;position:relative;overflow:hidden}
+.card.deal{animation:deal .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes deal{from{transform:translateY(40px) rotate(-6deg) scale(.92);opacity:0}to{transform:none;opacity:1}}
+.card .tag{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;background:var(--accent);color:var(--accentink);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.card .txt{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(26px,6.6vw,46px);line-height:1.12}
+.card .emo{font-size:clamp(52px,15vw,96px);line-height:1.2;letter-spacing:.06em}
+.card .ans{margin-top:16px;font-weight:900;font-size:24px;color:var(--accent)}
+.card .peek{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:34px}
+.card .corner{position:absolute;font-size:30px;opacity:.9}
+.card .c1{top:14px;left:16px}.card .c2{bottom:14px;right:16px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{background:var(--card);color:var(--cardink);border-radius:18px;padding:15px 16px;font-weight:900;font-size:18px;text-align:left;box-shadow:0 4px 0 var(--shadow)}
+.opt.ok{background:#22c55e;color:#fff}
+.opt.no{background:#ef4444;color:#fff}
+.opt:disabled{cursor:default}
+.actions{position:fixed;left:0;right:0;bottom:0;padding:12px 16px max(16px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;background:linear-gradient(transparent,var(--bg) 40%)}
+.actions .btn{flex:1;max-width:360px}
+.timer{font-weight:900;font-size:44px;font-variant-numeric:tabular-nums;margin-top:14px;color:var(--accent)}
+.timer.low{animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.15)}}
+.td{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.td button{border-radius:28px;min-height:200px;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:34px;box-shadow:0 8px 0 var(--shadow)}
+.sheet{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet .in{background:var(--card);color:var(--cardink);width:100%;max-width:760px;border-radius:28px 28px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.sheet h2{font-family:Fraunces,Georgia,serif;margin:0 0 12px}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.th{border-radius:18px;height:110px;display:flex;align-items:flex-end;padding:8px;font-weight:900;font-size:13px;box-shadow:0 4px 0 #0002;outline-offset:3px}
+.th.sel{outline:4px solid var(--accent)}
+.gate{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);background-image:var(--pat)}
+.gate .in{background:var(--card);color:var(--cardink);border-radius:30px;padding:28px 22px;max-width:420px;text-align:center;box-shadow:0 10px 0 var(--shadow)}
+.gate h2{font-family:Fraunces,Georgia,serif;font-size:34px;margin:6px 0}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--accent);color:var(--accentink);font-weight:900;padding:12px 18px;border-radius:16px;z-index:90;box-shadow:0 6px 18px #0004;animation:deal .3s}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap>*{position:relative;z-index:1}
+.how p{margin:6px 0;font-weight:700;line-height:1.4}
+@media (min-width:900px){.card{min-height:52vh}.card .txt{font-size:52px}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap" id="app"></div>
+<canvas id="fx"></canvas>
+<script>
+const C = {"id": "afterdark", "adult": true, "kicker": "21+ · Friendsmas", "title": "Naughty List: After Dark", "sub": "6 uncensored Christmas party games for friends. One phone, zero printing, maximum chaos.", "c1": "😈", "c2": "🍸", "confetti": ["#ff3ea5", "#ffd166", "#5ef2ff", "#ffffff", "#a855f7"], "how": ["Open this page on one phone and pass it around, or cast it to the TV.", "Pick a game and tap “Next card”. Cards never repeat until the deck is done.", "No alcohol? Turn off Sip mode and every “drink” becomes “take a point”. Most points loses.", "Know your limits, drink water, and never drink and drive."], "themes": [{"id": "dark", "name": "After Dark", "snow": "rgba(255,62,165,.5)", "vars": {"bg": "#0d0716", "pat": "url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Crect width='140' height='140' fill='%230d0716'/%3E%3Cg fill='none' stroke-width='2' stroke-opacity='.35'%3E%3Cpath d='M20 30l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z' stroke='%23ff3ea5'/%3E%3Ccircle cx='105' cy='100' r='9' stroke='%23ffd166'/%3E%3Cpath d='M100 25h20M110 15v20' stroke='%235ef2ff'/%3E%3C/g%3E%3C/svg%3E\")", "patsize": "140px", "ink": "#fbe7ff", "title": "#ff3ea5", "kicker": "#ffd166", "shadow": "#00000088", "card": "#1d1030", "cardink": "#fff", "accent": "#ff3ea5", "accentink": "#fff", "accentdark": "#b0126b"}}, {"id": "tinsel", "name": "Gold Tinsel", "snow": "rgba(245,197,66,.6)", "vars": {"bg": "#06402b", "pat": "url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Crect width='90' height='90' fill='%2306402b'/%3E%3Cg fill='%23f5c542' fill-opacity='.22'%3E%3Ccircle cx='15' cy='15' r='3'/%3E%3Ccircle cx='60' cy='40' r='2'/%3E%3Ccircle cx='30' cy='70' r='2.5'/%3E%3Cpath d='M75 75l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z'/%3E%3C/g%3E%3C/svg%3E\")", "patsize": "90px", "ink": "#fff8e1", "title": "#f5c542", "kicker": "#fff", "shadow": "#00000066", "card": "#fffaf0", "cardink": "#06402b", "accent": "#f5c542", "accentink": "#2b1d00", "accentdark": "#b8891a"}}, {"id": "naughty", "name": "Naughty Red", "snow": "rgba(255,255,255,.6)", "vars": {"bg": "#9f0f2a", "pat": "url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70'%3E%3Crect width='70' height='70' fill='%239f0f2a'/%3E%3Cpath d='M0 70L70 0' stroke='%23000' stroke-opacity='.18' stroke-width='18'/%3E%3C/svg%3E\")", "patsize": "70px", "ink": "#fff", "title": "#fff", "kicker": "#ffd6dd", "shadow": "#00000066", "card": "#111111", "cardink": "#fff", "accent": "#ffffff", "accentink": "#9f0f2a", "accentdark": "#cfcfcf"}}], "modes": [{"id": "never", "name": "Never Have I Ever", "icon": "🙈", "type": "simple", "desc": "Done it? {D}. The filthier the stories, the better.", "deck": ["Never have I ever regifted something in the same friend group.", "Never have I ever kissed someone under the mistletoe I shouldn't have.", "Never have I ever gotten drunk at an office Christmas party.", "Never have I ever texted my ex 'Merry Christmas' at 2 a.m.", "Never have I ever pretended to love a gift I hated.", "Never have I ever lied about being sick to skip a family dinner.", "Never have I ever thrown up after too much eggnog.", "Never have I ever hooked up with someone at a holiday party.", "Never have I ever cried in a mall parking lot in December.", "Never have I ever bought a gift for myself and said it was from Santa.", "Never have I ever hidden in the bathroom at a family Christmas.", "Never have I ever made out with someone wearing an ugly sweater.", "Never have I ever gone home with someone from a Christmas party.", "Never have I ever woken up on Christmas still drunk.", "Never have I ever lied to my family about my love life over dinner.", "Never have I ever started a fight at Christmas dinner.", "Never have I ever peed in the snow.", "Never have I ever drunk wine straight from the bottle at a holiday party.", "Never have I ever forgotten someone's name at a party and faked it all night.", "Never have I ever sent a Christmas card to someone I secretly hate.", "Never have I ever had a holiday fling.", "Never have I ever kissed two people at the same party.", "Never have I ever cried because of a Hallmark movie.", "Never have I ever spent Christmas Day hungover on the couch.", "Never have I ever stalked my ex's Christmas photos.", "Never have I ever gotten a speeding ticket rushing to a party.", "Never have I ever sneaked alcohol into a family event.", "Never have I ever lost my phone at a Christmas party.", "Never have I ever woken up wearing a Santa hat and no idea why.", "Never have I ever slept through Christmas morning.", "Never have I ever given a gift card because I gave up.", "Never have I ever opened someone else's present by accident. Or not by accident.", "Never have I ever danced on a table.", "Never have I ever said 'I love you' while drunk.", "Never have I ever ghosted someone right before the holidays to avoid buying a gift.", "Never have I ever lied about my age at a bar.", "Never have I ever made out in a coat room.", "Never have I ever drunk-ordered something online at 3 a.m.", "Never have I ever cried at an office party.", "Never have I ever gone to work still drunk from the night before.", "Never have I ever kissed a coworker.", "Never have I ever fallen asleep at a party.", "Never have I ever been kicked out of a bar.", "Never have I ever been the reason a party ended early.", "Never have I ever had a crush on a friend's sibling.", "Never have I ever dated two people at once.", "Never have I ever lied in this game.", "Never have I ever faked being asleep so I didn't have to help clean up.", "Never have I ever ugly-cried to 'All I Want for Christmas Is You'.", "Never have I ever woken up next to someone and forgotten their name.", "Never have I ever sexted during a family holiday.", "Never have I ever walked of shame on Christmas morning.", "Never have I ever eaten cookies that were meant for Santa as an adult.", "Never have I ever cheated on a Secret Santa budget.", "Never have I ever started a rumor at work.", "Never have I ever had a one-night stand.", "Never have I ever been caught doing something naughty by a family member.", "Never have I ever sent a nude by mistake.", "Never have I ever been flirted with by a friend's parent.", "Never have I ever made a New Year's resolution and broken it by January 2."]}, {"id": "likely", "name": "Most Likely To", "icon": "👉", "type": "simple", "desc": "Everyone points on three. Most votes {d}s.", "deck": ["Who is most likely to hook up at the office Christmas party?", "Who is most likely to drunk-text their ex tonight?", "Who is most likely to throw up before midnight?", "Who is most likely to cry while drunk?", "Who is most likely to wake up somewhere weird tomorrow?", "Who is most likely to steal the best gift in a white elephant?", "Who is most likely to get arrested in a Santa costume?", "Who is most likely to marry someone they met at a bar?", "Who is most likely to show up to Christmas dinner hungover?", "Who is most likely to fight a stranger at Black Friday sales?", "Who is most likely to fake an orgasm and a gift reaction on the same day?", "Who is most likely to sleep with a coworker?", "Who is most likely to lie about their body count?", "Who is most likely to have a secret OnlyFans?", "Who is most likely to get kicked out of a family dinner?", "Who is most likely to dance on the table tonight?", "Who is most likely to forget everything about tonight?", "Who is most likely to cheat at this game?", "Who is most likely to post something they'll regret?", "Who is most likely to end up on the naughty list for life?", "Who is most likely to sleep with Santa?", "Who is most likely to get caught under the mistletoe with the wrong person?", "Who is most likely to cry at a Christmas movie and deny it?", "Who is most likely to get a tattoo they regret?", "Who is most likely to be single forever but happy about it?", "Who is most likely to buy a gift for their side piece?", "Who is most likely to become a crazy cat person?", "Who is most likely to lose their phone tonight?", "Who is most likely to start a fight on social media?", "Who is most likely to sneak out of this party?", "Who is most likely to get matching tattoos with a stranger?", "Who is most likely to get engaged on Christmas?", "Who is most likely to regift the gift they get tonight?", "Who is most likely to fall asleep first?", "Who is most likely to secretly be the Grinch?", "Who is most likely to cheat on a diet with an entire pie?", "Who is most likely to forget their own Secret Santa?", "Who is most likely to have the wildest sex life?", "Who is most likely to sing karaoke until they lose their voice?", "Who is most likely to get banned from a bar?", "Who is most likely to slide into a celebrity's DMs?", "Who is most likely to have hooked up with someone in this room?", "Who is most likely to ruin Christmas dinner with a hot take?", "Who is most likely to be the drunkest person here in an hour?", "Who is most likely to get married in Vegas?", "Who is most likely to sext the wrong person?", "Who is most likely to wake up with a stranger in a Christmas sweater?", "Who is most likely to say 'one more drink' and mean ten?"]}, {"id": "td", "name": "Truth or Dare", "icon": "😈", "type": "truthdare", "desc": "Pick truth or dare. Chicken out and {d} twice.", "truth": ["What's the worst gift you've ever received, and who gave it?", "Who in this room would you kiss under the mistletoe?", "What's the most embarrassing thing you've done at a holiday party?", "What's your most shameful drunk story?", "Who was your worst kiss ever?", "What's the biggest lie you've told your family?", "What's the weirdest place you've hooked up?", "Who's the last person you stalked online?", "What's a secret you've never told anyone in this room?", "What's the most you've ever spent on someone who didn't deserve it?", "What's your biggest turn-off?", "What's the dumbest reason you've broken up with someone?", "Have you ever had a crush on someone here? Who?", "What's the most trouble you've been in at work?", "What's your worst date story?", "Who would you most hate to be stuck in a snowed-in cabin with?", "What's the worst thing you've said while drunk?", "What's a gift you secretly regifted?", "What's something you pretend to like but actually hate?", "What's your most toxic trait?", "What's the longest you've gone without showering?", "Who in this room has the best butt?", "What's the cringiest thing in your search history?", "What's your guilty-pleasure Christmas movie?", "Have you ever been caught doing something naughty? What?", "What would your ex say about you?", "What's your body count? Or just say 'higher than Santa's.'", "What's the worst lie you've told in a relationship?", "Who do you text the most, and what about?", "What's the most rebellious thing you've done?", "What's a fantasy you've never told anyone? Keep it party-safe.", "What's the worst thing you've done for money?", "Who here would survive the longest at the North Pole and who would die first?", "What's the pettiest thing you've ever done?", "Read the last text you sent out loud.", "What's something you've done that you'd never want your parents to know?", "Rate everyone here as a Christmas gift, from coal to the best present.", "What's the craziest thing on your bucket list?", "Who was your first kiss and how bad was it?", "What's the most awkward thing that's happened to you at a family dinner?"], "dare": ["Sing 'Jingle Bells' like a sexy lounge singer.", "Give a lap-dance-style performance to a chair. Keep your clothes on.", "Let the group post a story from your phone.", "Do your best impression of someone in this room.", "Text your mom 'I have something to tell you' and wait 2 minutes before explaining.", "Wear a bra, tie or scarf on your head until your next turn.", "Speak in an elf voice until your next turn.", "Let the person to your left draw a moustache on you.", "Do a dramatic reading of your last 3 texts.", "Twerk to a Christmas song for 20 seconds.", "Call someone and sing them a Christmas carol.", "Kiss the cheek of the person to your right, or {d} twice.", "Let someone else write your next social media status.", "Do 10 squats while saying 'ho ho ho'.", "Show the last photo in your camera roll.", "Eat a spoonful of a condiment of the group's choice.", "Sit on someone's lap until your next turn.", "Act out how you'd seduce Santa.", "Swap a piece of clothing with the person across from you.", "Let the group go through your Spotify Wrapped and roast it.", "Do your best orgasm noise for 5 seconds. Yes, really.", "Take a shot without using your hands.", "Do a 30-second stand-up comedy routine about Christmas.", "Give a compliment to every person in the room.", "Talk like a pirate until your next turn.", "Do a catwalk across the room like a Christmas runway model.", "Prank call a friend and pretend to be Santa.", "Hold an ice cube in your hand until it melts or {d}.", "Show everyone your most-used emoji.", "Like the 10th photo on your ex's profile. Or {d} three times.", "Let someone feed you something with your eyes closed.", "Do a slow-motion replay of a snowball fight, alone.", "Say the alphabet backwards while everyone watches.", "Serenade the person to your left with a made-up love song.", "Do your sexiest walk to the kitchen and back.", "Send a flirty Christmas emoji to the third person in your contacts.", "Freestyle rap about the host for 20 seconds.", "Act like a reindeer until someone laughs.", "Do a dramatic soap-opera breakup with the person on your right.", "Let the group choose your profile picture for 24 hours."]}, {"id": "drinkif", "name": "Drink If…", "icon": "🍸", "type": "simple", "desc": "Read it out. Everyone it applies to {d}s.", "deck": ["{D} if you've ever been on the naughty list. Be honest.", "{D} if you've regifted something this year.", "{D} if you have an ex you still stalk.", "{D} if you've hooked up with someone at a party.", "{D} if you're single this Christmas.", "{D} if you've lied to your family this month.", "{D} if you've cried this week.", "{D} if you've worn the same outfit two days in a row.", "{D} if you've sent a risky text today.", "{D} if you haven't bought all your gifts yet.", "{D} if you've ever been hungover at a family dinner.", "{D} if you've had a crush on a coworker.", "{D} if you've Googled yourself.", "{D} if you've ever been kicked out of somewhere.", "{D} if you think Die Hard is a Christmas movie.", "{D} if you've kissed someone in this room.", "{D} if you've ever slept in your clothes after a party.", "{D} if you've ever forgotten a Secret Santa gift.", "{D} if your phone is under 20%.", "{D} if you're wearing something red.", "{D} if you've had sex in the last week. Or just smile mysteriously.", "{D} if you've ever been dumped during the holidays.", "{D} if you've ever dated someone with the same name as an ex.", "{D} if you've lied about liking a gift today.", "{D} if you've ever snooped through someone's phone.", "{D} if you've been in a fight this year.", "{D} if you've ever gone skinny-dipping.", "{D} if you've had more than three drinks already.", "{D} if you've ever been to a strip club.", "{D} if you've ever used a dating app on Christmas Day.", "{D} if you've ever faked being sick to skip work.", "{D} if you've ever said 'new year, new me' and meant it for one day.", "{D} if you're the oldest person here.", "{D} if you're the youngest person here.", "{D} if you've ever made out in a car.", "{D} if you've ever cried over a pet.", "{D} if you've ever had a one-night stand.", "{D} if you've ever lost a bet.", "{D} if you've ever sung karaoke drunk.", "{D} if you've ever been called a Grinch."]}, {"id": "hot", "name": "Hot Takes", "icon": "🔥", "type": "simple", "desc": "Everyone votes. The minority {d}s.", "deck": ["Hot take: fruitcake is a crime. Disagree? {D}.", "Hot take: real trees are worth the mess. Losers {d}.", "Vote: Is Die Hard a Christmas movie? The minority side {d}s.", "Vote: Christmas music before Thanksgiving is psychotic. Minority {d}s.", "Vote: Eggnog is disgusting. Minority {d}s.", "Vote: Gift cards are a thoughtful gift. Minority {d}s.", "Vote: Ugly sweaters should be banned. Minority {d}s.", "Vote: It's OK to open one gift on Christmas Eve. Minority {d}s.", "Vote: Elf on the Shelf parents are exhausting. Minority {d}s.", "Vote: Kissing under the mistletoe is creepy. Minority {d}s.", "Vote: Christmas is better than New Year's Eve. Minority {d}s.", "Vote: Office parties should be mandatory fun. Minority {d}s.", "Vote: Love Actually is a terrible movie. Minority {d}s.", "Vote: You should get your partner's family a gift. Minority {d}s.", "Vote: Matching family pajamas are adorable. Minority {d}s.", "Vote: Last Christmas is the best Christmas song. Minority {d}s.", "Vote: Santa is a little creepy. Minority {d}s.", "Vote: Secret Santa budget should be over $50. Minority {d}s.", "Vote: Pineapple belongs on a Christmas ham. Minority {d}s.", "Vote: Spending Christmas alone sounds amazing. Minority {d}s.", "Vote: Regifting is totally fine. Minority {d}s.", "Vote: The Grinch was right. Minority {d}s.", "Vote: Wrapping gifts is relaxing. Minority {d}s.", "Vote: Christmas lights should stay up until February. Minority {d}s.", "Vote: Hallmark movies are a guilty pleasure. Minority {d}s.", "Vote: The best part of Christmas is the food. Minority {d}s.", "Vote: White elephant games ruin friendships. Minority {d}s.", "Vote: Mariah Carey owns December. Minority {d}s.", "Vote: Drinking on Christmas morning is acceptable. Minority {d}s.", "Vote: Getting socks is secretly great. Minority {d}s."]}, {"id": "rules", "name": "Rules of the Night", "icon": "📜", "type": "simple", "desc": "Draw a rule between rounds. It stays until the next one.", "deck": ["New rule: nobody can say 'Christmas'. Slip up and {d}.", "New rule: you must say 'ho ho ho' before every sip.", "New rule: the youngest player is Santa and can make anyone {d} once.", "New rule: no first names. Break it and {d}.", "New rule: you can only drink with your left hand.", "New rule: every time someone laughs, the person to their right {d}s.", "New rule: pick a drinking buddy. When you {d}, they {d}.", "New rule: whoever checks their phone next {d}s.", "New rule: speak in rhymes until the next rule card.", "New rule: anyone who swears must sing one line of a carol.", "New rule: the person wearing the most red is the Elf Boss and invents a rule.", "New rule: you must toast to Santa before every drink.", "New rule: no pointing. Point and {d}.", "New rule: everyone must call the host 'Mrs. Claus' or 'Mr. Claus'.", "New rule: say 'naughty' and {d}. Say 'nice' and give a drink.", "New rule: the last person to touch their nose {d}s. Go!", "New rule: you must ask permission before you {d}.", "New rule: thumbs on the table. Last one to notice {d}s.", "New rule: everything you say must end with 'on Christmas'.", "New rule: whoever has the fewest gifts under their tree picks someone to {d}."]}]};
+const K = 'rcd.games.' + C.id;
+let S = {theme: C.themes[0].id, teams: false, team: [{n:'Team 1', s:0},{n:'Team 2', s:0}], cur: 0, sip: true, decks: {}, age: false};
+try { Object.assign(S, JSON.parse(localStorage.getItem(K) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sip = s => !C.adult ? s : String(s).replace(/\{D\}/g, S.sip ? 'Drink' : 'Take a point').replace(/\{d\}/g, S.sip ? 'drink' : 'take a point');
+let VIEW = 'home', MODE = null, CARD = null, STEP = 0, TIMER = null, TLEFT = 0;
+
+function applyTheme() {
+  const t = C.themes.find(x => x.id === S.theme) || C.themes[0];
+  for (const [k, v] of Object.entries(t.vars)) document.documentElement.style.setProperty('--' + k, v);
+  document.querySelector('meta[name=theme-color]').content = t.vars.bg;
+  SNOW = t.snow;
+}
+function shuffle(n) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function draw(key, len) {
+  let d = S.decks[key];
+  if (!d || d.order.length !== len) d = S.decks[key] = {order: shuffle(len), pos: 0};
+  if (d.pos >= len) { d.order = shuffle(len); d.pos = 0; toast('Deck reshuffled'); }
+  const i = d.order[d.pos++]; save(); return i;
+}
+function left(key, len) { const d = S.decks[key]; return d ? Math.max(0, len - d.pos) : len; }
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 1600); }
+function vib(n) { try { navigator.vibrate && navigator.vibrate(n); } catch (e) {} }
+
+function home() {
+  VIEW = 'home'; stopTimer();
+  const scoring = C.modes.some(m => ['trivia','prompt','reveal'].includes(m.type));
+  $('#app').innerHTML = `
+  <div class="top"><div><div class="kicker">${esc(C.kicker)}</div><h1>${esc(C.title)}</h1></div>
+  <button class="iconbtn" data-a="themes" aria-label="Change design">🎨</button></div>
+  <p class="sub">${esc(C.sub)}</p>
+  <div class="grid">${C.modes.map(m => `<button class="tile" data-a="mode" data-m="${m.id}"><span class="ic">${m.icon}</span><b>${esc(m.name)}</b><small>${esc(sip(m.desc))}</small></button>`).join('')}</div>
+  ${scoring ? `<div class="panel"><div class="row"><div><h3>Teams & scores</h3><small style="font-weight:700;opacity:.7">Keep score in Trivia, Charades and Guess the Movie</small></div><button class="switch ${S.teams ? 'on' : ''}" data-a="teams" aria-label="Teams"></button></div>
+  ${S.teams ? `<div class="teams">${S.team.map((t, i) => `<div class="team"><input value="${esc(t.n)}" data-i="${i}" aria-label="Team name"><span class="sc">${t.s}</span>${S.team.length > 2 ? `<button class="pill" data-a="rmteam" data-i="${i}">✕</button>` : ''}</div>`).join('')}
+  <div class="row">${S.team.length < 6 ? '<button class="pill" data-a="addteam">+ Add team</button>' : '<span></span>'}<button class="pill" data-a="resetsc">Reset scores</button></div></div>` : ''}</div>` : ''}
+  ${C.adult ? `<div class="panel"><div class="row"><div><h3>Sip mode</h3><small style="font-weight:700;opacity:.7">${S.sip ? 'Cards say “drink”.' : 'No alcohol: cards say “take a point” instead.'}</small></div><button class="switch ${S.sip ? 'on' : ''}" data-a="sip" aria-label="Sip mode"></button></div></div>` : ''}
+  <div class="panel how"><h3>How to play</h3>${C.how.map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+  $('#app').querySelectorAll('.team input').forEach(inp => inp.oninput = e => { S.team[+e.target.dataset.i].n = e.target.value || 'Team'; save(); });
+  window.scrollTo(0, 0);
+}
+
+function teamChips() {
+  if (!S.teams || !['trivia','prompt','reveal'].includes(MODE.type)) return '';
+  return `<div class="chips">${S.team.map((t, i) => `<span class="chip ${i === S.cur ? 'cur' : ''}">${esc(t.n)} · ${t.s}</span>`).join('')}</div>`;
+}
+function nextTeam() { if (S.teams) { S.cur = (S.cur + 1) % S.team.length; save(); } }
+function point() { if (S.teams) { S.team[S.cur].s++; save(); confetti(.6); } }
+
+function play(id) { MODE = C.modes.find(m => m.id === id); VIEW = 'play'; newCard(); }
+function newCard() {
+  stopTimer(); STEP = 0;
+  if (MODE.type === 'truthdare') { CARD = null; }
+  else { const i = draw(MODE.id, MODE.deck.length); CARD = MODE.deck[i]; }
+  render(true);
+}
+function render(deal) {
+  const m = MODE;
+  const len = m.type === 'truthdare' ? m.truth.length + m.dare.length : m.deck.length;
+  const rem = m.type === 'truthdare' ? left(m.id + 't', m.truth.length) + left(m.id + 'd', m.dare.length) : left(m.id, len);
+  let card = '', acts = '';
+  const cur = S.teams && ['trivia','prompt','reveal'].includes(m.type) ? `<div class="tag">${esc(S.team[S.cur].n)}'s turn</div>` : '';
+  if (m.type === 'simple' || m.type === 'timer') {
+    card = `<div class="card ${deal ? 'deal' : ''}"><span class="corner c1">${C.c1}</span><span class="corner c2">${C.c2}</span><div class="txt">${esc(sip(CARD))}</div>${m.type === 'timer' ? `<div class="timer" id="tm">${STEP ? TLEFT : m.secs}</div>` : ''}</div>`;
+    acts = m.type === 'timer' && !STEP ? `<button class="btn ghost" data-a="start">▶ Start ${m.secs}s</button><button class="btn" data-a="next">Next card →</button>` : `<button class="btn big" data-a="next">Next card →</button>`;
+  } else if (m.type === 'trivia') {
+    card = `<div class="card ${deal ? 'deal' : ''}" style="min-height:auto;padding-top:${cur ? 58 : 30}px">${cur}<div class="txt" style="font-size:clamp(22px,5.4vw,36px)">${esc(CARD.q)}</div></div>
+    <div class="opts">${CARD.o.map((o, i) => `<button class="opt ${STEP ? (i === CARD.a ? 'ok' : (i === STEP - 1 ? 'no' : '')) : ''}" data-a="pick" data-i="${i}" ${STEP ? 'disabled' : ''}>${'ABCD'[i]}. ${esc(o)}</button>`).join('')}</div>`;
+    acts = STEP ? `<button class="btn big" data-a="next">Next question →</button>` : `<button class="btn ghost big" data-a="showans">Show answer</button>`;
+  } else if (m.type === 'prompt') {
+    if (!STEP) { card = `<div class="card ${deal ? 'deal' : ''}">${cur}<div class="peek">🤫 Only the player looks!</div><p style="font-weight:800;opacity:.75">Pass the phone, then tap to peek.</p></div>`; acts = `<button class="btn big" data-a="peek">Tap to peek 👀</button>`; }
+    else { const how = CARD.length % 2 ? 'Act it out' : 'Draw it';
+      card = `<div class="card">${cur || `<div class="tag">${how}</div>`}<div class="txt">${esc(CARD)}</div><div style="font-weight:900;margin-top:10px;opacity:.75">${cur ? how + ' · ' : ''}No talking!</div><div class="timer" id="tm">${STEP === 2 ? TLEFT : 60}</div></div>`;
+      acts = STEP === 1 ? `<button class="btn ghost" data-a="skip">Skip</button><button class="btn" data-a="start">▶ Start 60s</button>` : `<button class="btn ghost" data-a="skip">Skip</button><button class="btn" data-a="got">Got it! ✓</button>`; }
+  } else if (m.type === 'reveal') {
+    card = `<div class="card ${deal ? 'deal' : ''}">${cur}<div class="emo">${esc(CARD.q)}</div>${STEP ? `<div class="ans">${esc(CARD.a)}</div>` : ''}</div>`;
+    acts = STEP ? (S.teams ? `<button class="btn ghost" data-a="skip">Missed it</button><button class="btn" data-a="got">Got it! ✓</button>` : `<button class="btn big" data-a="next">Next →</button>`) : `<button class="btn big" data-a="reveal">Show the answer</button>`;
+  } else if (m.type === 'truthdare') {
+    if (!CARD) { card = `<div class="td"><button data-a="truth" style="background:var(--card);color:var(--cardink)">Truth</button><button data-a="dare" style="background:var(--accent);color:var(--accentink)">Dare</button></div><p style="text-align:center;font-weight:800;opacity:.85;margin-top:18px">${esc(sip("Chicken out? {D} twice."))}</p>`; acts = ''; }
+    else card = `<div class="card ${deal ? 'deal' : ''}"><div class="tag">${CARD.k}</div><div class="txt">${esc(sip(CARD.t))}</div></div>`, acts = `<button class="btn big" data-a="tdnext">Next player →</button>`;
+  }
+  $('#app').innerHTML = `<div class="bar"><button class="iconbtn" data-a="home" aria-label="Back">←</button><div class="t"><b>${m.icon} ${esc(m.name)}</b><span>${rem} cards left in this deck</span></div><button class="iconbtn" data-a="themes" aria-label="Change design">🎨</button></div>
+  ${teamChips()}<div class="stage">${card}</div><div class="actions">${acts}</div>`;
+}
+function startTimer(secs, done) {
+  stopTimer(); TLEFT = secs; const el = () => $('#tm');
+  TIMER = setInterval(() => { TLEFT--; const e = el(); if (e) { e.textContent = TLEFT; e.classList.toggle('low', TLEFT <= 5); } if (TLEFT <= 5 && TLEFT > 0) vib(40);
+    if (TLEFT <= 0) { stopTimer(); vib([200, 100, 200]); const e2 = el(); if (e2) e2.textContent = "Time's up!"; done && done(); } }, 1000);
+}
+function stopTimer() { if (TIMER) clearInterval(TIMER); TIMER = null; }
+
+function themes() {
+  const d = document.createElement('div'); d.className = 'sheet';
+  d.innerHTML = `<div class="in"><h2>Pick a design</h2><div class="themes">${C.themes.map(t => `<button class="th ${t.id === S.theme ? 'sel' : ''}" data-t="${t.id}" style="background:${t.vars.bg};background-image:${t.vars.pat};background-size:${t.vars.patsize || 'auto'};color:${t.vars.title}"><span style="background:${t.vars.card};color:${t.vars.cardink};padding:4px 8px;border-radius:10px">${esc(t.name)}</span></button>`).join('')}</div><button class="btn big" style="margin-top:16px" data-close>Done</button></div>`;
+  d.onclick = e => { const t = e.target.closest('[data-t]'); if (t) { S.theme = t.dataset.t; save(); applyTheme(); d.querySelectorAll('.th').forEach(x => x.classList.toggle('sel', x === t)); }
+    if (e.target === d || e.target.closest('[data-close]')) d.remove(); };
+  document.body.appendChild(d);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+  if (a === 'mode') play(b.dataset.m);
+  else if (a === 'home') home();
+  else if (a === 'themes') themes();
+  else if (a === 'teams') { S.teams = !S.teams; save(); home(); }
+  else if (a === 'addteam') { S.team.push({n: 'Team ' + (S.team.length + 1), s: 0}); save(); home(); }
+  else if (a === 'rmteam') { S.team.splice(+b.dataset.i, 1); S.cur = 0; save(); home(); }
+  else if (a === 'resetsc') { S.team.forEach(t => t.s = 0); S.cur = 0; save(); home(); }
+  else if (a === 'sip') { S.sip = !S.sip; save(); home(); }
+  else if (a === 'next') { if (['trivia','reveal'].includes(MODE.type)) nextTeam(); newCard(); }
+  else if (a === 'pick') { const i = +b.dataset.i; STEP = i + 1; if (i === CARD.a) { point(); vib(30); } else vib([60, 40, 60]); render(); }
+  else if (a === 'showans') { STEP = 99; render(); }
+  else if (a === 'peek') { STEP = 1; render(); }
+  else if (a === 'start') { STEP = MODE.type === 'prompt' ? 2 : 1; render(); startTimer(MODE.type === 'prompt' ? 60 : MODE.secs); }
+  else if (a === 'got') { point(); nextTeam(); newCard(); }
+  else if (a === 'skip') { nextTeam(); newCard(); }
+  else if (a === 'reveal') { STEP = 1; render(); }
+  else if (a === 'truth' || a === 'dare') { const k = a === 'truth' ? 't' : 'd'; const arr = a === 'truth' ? MODE.truth : MODE.dare; CARD = {k: a === 'truth' ? 'Truth' : 'Dare', t: arr[draw(MODE.id + k, arr.length)]}; render(true); }
+  else if (a === 'tdnext') { CARD = null; render(true); }
+});
+
+// confetti
+const fx = $('#fx'), g = fx.getContext('2d'); let P = [];
+function confetti(p = 1) { const W = fx.width = innerWidth, H = fx.height = innerHeight; const cols = C.confetti;
+  for (let i = 0; i < 140 * p; i++) P.push({x: W / 2, y: H * .35, vx: (Math.random() - .5) * 16, vy: -Math.random() * 14 - 4, r: Math.random() * 6 + 4, c: cols[i % cols.length], a: Math.random() * 6, life: 120});
+  if (P.length <= 140 * p + 1) requestAnimationFrame(tick); }
+function tick() { g.clearRect(0, 0, fx.width, fx.height); P.forEach(q => { q.x += q.vx; q.y += q.vy; q.vy += .45; q.vx *= .99; q.a += .2; q.life--; g.save(); g.translate(q.x, q.y); g.rotate(q.a); g.fillStyle = q.c; g.fillRect(-q.r, -q.r / 2, q.r * 2, q.r); g.restore(); }); P = P.filter(q => q.life > 0 && q.y < fx.height + 40); if (P.length) requestAnimationFrame(tick); else g.clearRect(0, 0, fx.width, fx.height); }
+
+// snow
+let SNOW = 0; const sc = $('#snow'), sg = sc.getContext('2d'); let F = [];
+function snowInit() { sc.width = innerWidth; sc.height = innerHeight; F = Array.from({length: 70}, () => ({x: Math.random() * sc.width, y: Math.random() * sc.height, r: Math.random() * 2.6 + 1, s: Math.random() * .8 + .3, w: Math.random() * 6})); }
+function snow() { sg.clearRect(0, 0, sc.width, sc.height); if (SNOW) { sg.fillStyle = SNOW; F.forEach(f => { f.y += f.s; f.w += .02; f.x += Math.sin(f.w) * .4; if (f.y > sc.height) { f.y = -5; f.x = Math.random() * sc.width; } sg.beginPath(); sg.arc(f.x, f.y, f.r, 0, 7); sg.fill(); }); } requestAnimationFrame(snow); }
+addEventListener('resize', snowInit); snowInit(); snow();
+
+applyTheme(); home();
+if (C.adult && !S.age) { const d = document.createElement('div'); d.className = 'gate'; d.innerHTML = `<div class="in"><div style="font-size:54px">🔞</div><h2>21+ only</h2><p style="font-weight:700;line-height:1.4">This game has adult humor, swearing and drinking prompts. Play responsibly and never drink and drive.</p><button class="btn big" data-ok>I'm 21 or older</button></div>`;
+  d.querySelector('[data-ok]').onclick = () => { S.age = true; save(); d.remove(); }; document.body.appendChild(d); }
+</script>
+</body>
+</html>
