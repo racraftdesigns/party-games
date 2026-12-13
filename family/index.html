@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Merry & Bright Party Games</title>
+<meta name="theme-color" content="#000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{--r:26px}
+html,body{margin:0;height:100%}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);background-image:var(--pat);background-size:var(--patsize,auto);background-attachment:fixed;transition:background .3s}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 120px;min-height:100%}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(34px,9vw,56px);line-height:.95;margin:6px 0 6px;color:var(--title);text-shadow:0 3px 0 var(--shadow)}
+.kicker{font-weight:900;letter-spacing:.16em;font-size:12px;text-transform:uppercase;color:var(--kicker)}
+.sub{font-weight:700;opacity:.85;margin:0 0 18px;font-size:16px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.iconbtn{width:48px;height:48px;border-radius:16px;background:var(--card);color:var(--cardink);font-size:22px;display:grid;place-items:center;box-shadow:0 4px 0 var(--shadow);flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);color:var(--cardink);border-radius:var(--r);padding:16px 14px;text-align:left;box-shadow:0 6px 0 var(--shadow);min-height:132px;display:flex;flex-direction:column;gap:6px;transition:transform .12s}
+.tile:active{transform:translateY(3px);box-shadow:0 3px 0 var(--shadow)}
+.tile .ic{font-size:34px;line-height:1}
+.tile b{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.1}
+.tile small{font-weight:700;opacity:.7;font-size:13px;line-height:1.25}
+.panel{background:var(--card);color:var(--cardink);border-radius:var(--r);padding:16px;margin-top:16px;box-shadow:0 6px 0 var(--shadow)}
+.panel h3{margin:0 0 8px;font-family:Fraunces,Georgia,serif;font-size:20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.switch{width:58px;height:34px;border-radius:20px;background:#0002;position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003;transition:left .2s}
+.switch.on{background:var(--accent)}
+.switch.on::after{left:28px}
+.teams{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.team{display:flex;align-items:center;gap:8px}
+.team input{flex:1;min-width:0;font:inherit;font-weight:800;border:2px solid #0001;background:#0000000a;border-radius:14px;padding:10px 12px;color:inherit}
+.team .sc{font-weight:900;font-size:20px;min-width:38px;text-align:center}
+.pill{border-radius:14px;padding:10px 14px;font-weight:900;background:#0000000f}
+.btn{border-radius:20px;padding:16px 20px;font-weight:900;font-size:18px;background:var(--accent);color:var(--accentink);box-shadow:0 5px 0 var(--accentdark);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--accentdark)}
+.btn.ghost{background:var(--card);color:var(--cardink);box-shadow:0 5px 0 var(--shadow)}
+.btn.big{width:100%;font-size:20px;padding:18px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.bar .t{flex:1;min-width:0}
+.bar .t b{display:block;font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.05;color:var(--title)}
+.bar .t span{font-weight:800;opacity:.8;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.chip{flex:none;border-radius:999px;padding:8px 14px;font-weight:900;background:var(--card);color:var(--cardink);opacity:.6;box-shadow:0 3px 0 var(--shadow)}
+.chip.cur{opacity:1;outline:3px solid var(--accent)}
+.stage{perspective:1200px}
+.card{background:var(--card);color:var(--cardink);border-radius:32px;padding:30px 24px;min-height:min(56vh,460px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 0 var(--shadow),0 18px 40px #0003;position:relative;overflow:hidden}
+.card.deal{animation:deal .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes deal{from{transform:translateY(40px) rotate(-6deg) scale(.92);opacity:0}to{transform:none;opacity:1}}
+.card .tag{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;background:var(--accent);color:var(--accentink);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.card .txt{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(26px,6.6vw,46px);line-height:1.12}
+.card .emo{font-size:clamp(52px,15vw,96px);line-height:1.2;letter-spacing:.06em}
+.card .ans{margin-top:16px;font-weight:900;font-size:24px;color:var(--accent)}
+.card .peek{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:34px}
+.card .corner{position:absolute;font-size:30px;opacity:.9}
+.card .c1{top:14px;left:16px}.card .c2{bottom:14px;right:16px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{background:var(--card);color:var(--cardink);border-radius:18px;padding:15px 16px;font-weight:900;font-size:18px;text-align:left;box-shadow:0 4px 0 var(--shadow)}
+.opt.ok{background:#22c55e;color:#fff}
+.opt.no{background:#ef4444;color:#fff}
+.opt:disabled{cursor:default}
+.actions{position:fixed;left:0;right:0;bottom:0;padding:12px 16px max(16px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;background:linear-gradient(transparent,var(--bg) 40%)}
+.actions .btn{flex:1;max-width:360px}
+.timer{font-weight:900;font-size:44px;font-variant-numeric:tabular-nums;margin-top:14px;color:var(--accent)}
+.timer.low{animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.15)}}
+.td{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.td button{border-radius:28px;min-height:200px;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:34px;box-shadow:0 8px 0 var(--shadow)}
+.sheet{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet .in{background:var(--card);color:var(--cardink);width:100%;max-width:760px;border-radius:28px 28px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.sheet h2{font-family:Fraunces,Georgia,serif;margin:0 0 12px}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.th{border-radius:18px;height:110px;display:flex;align-items:flex-end;padding:8px;font-weight:900;font-size:13px;box-shadow:0 4px 0 #0002;outline-offset:3px}
+.th.sel{outline:4px solid var(--accent)}
+.gate{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);background-image:var(--pat)}
+.gate .in{background:var(--card);color:var(--cardink);border-radius:30px;padding:28px 22px;max-width:420px;text-align:center;box-shadow:0 10px 0 var(--shadow)}
+.gate h2{font-family:Fraunces,Georgia,serif;font-size:34px;margin:6px 0}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--accent);color:var(--accentink);font-weight:900;padding:12px 18px;border-radius:16px;z-index:90;box-shadow:0 6px 18px #0004;animation:deal .3s}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap>*{position:relative;z-index:1}
+.how p{margin:6px 0;font-weight:700;line-height:1.4}
+@media (min-width:900px){.card{min-height:52vh}.card .txt{font-size:52px}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap" id="app"></div>
+<canvas id="fx"></canvas>
+<script>
+const C = {"id": "family", "adult": false, "kicker": "Family game night", "title": "Merry & Bright Party Games", "sub": "6 Christmas games for the whole family. One phone, no printing, play on the TV too.", "c1": "🎄", "c2": "⭐", "confetti": ["#e11d48", "#16a34a", "#facc15", "#ffffff", "#38bdf8"], "how": ["Open this page on any phone, tablet or laptop. Cast or mirror it to the TV so everyone can see.", "Pick a game. Tap “Next card” to deal a new one. Cards never repeat until the deck runs out.", "Turn on Teams to keep score in Trivia, Charades and Guess the Movie. Tap a name to rename a team.", "Tip: add it to your home screen so it opens like an app."], "themes": [{"id": "cabin", "name": "Cozy Plaid", "snow": "rgba(255,255,255,.85)", "vars": {"bg": "#991b1b", "pat": "url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%23b91c1c'/%3E%3Crect y='30' width='80' height='20' fill='%237f1d1d' opacity='.6'/%3E%3Crect x='30' width='20' height='80' fill='%237f1d1d' opacity='.6'/%3E%3Crect y='38' width='80' height='4' fill='%23166534' opacity='.7'/%3E%3Crect x='38' width='4' height='80' fill='%23166534' opacity='.7'/%3E%3C/svg%3E\")", "patsize": "80px", "ink": "#fff", "title": "#fff7e6", "kicker": "#fde68a", "shadow": "#00000055", "card": "#fff8ec", "cardink": "#3b1d12", "accent": "#16a34a", "accentink": "#fff", "accentdark": "#0f6b33"}}, {"id": "candy", "name": "Candy Cane", "snow": "rgba(225,29,72,.35)", "vars": {"bg": "#fff7f2", "pat": "url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='%23fff7f2'/%3E%3Cpath d='M-15 15 L15 -15 M0 60 L60 0 M45 75 L75 45' stroke='%23e11d48' stroke-width='14'/%3E%3C/svg%3E\")", "patsize": "60px", "ink": "#7a1022", "title": "#be123c", "kicker": "#15803d", "shadow": "#be123c33", "card": "#ffffff", "cardink": "#4a0d18", "accent": "#e11d48", "accentink": "#fff", "accentdark": "#9f1239"}}, {"id": "night", "name": "Snowy Night", "snow": "rgba(255,255,255,.9)", "vars": {"bg": "#13234a", "pat": "url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%2313234a'/%3E%3Cg stroke='%23ffffff' stroke-opacity='.14' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M30 18v24M18 30h24M21 21l18 18M39 21L21 39'/%3E%3Cpath d='M90 78v24M78 90h24M81 81l18 18M99 81l-18 18'/%3E%3C/g%3E%3C/svg%3E\")", "patsize": "120px", "ink": "#e6eeff", "title": "#fff", "kicker": "#fcd34d", "shadow": "#00000066", "card": "#f3f6ff", "cardink": "#13234a", "accent": "#f59e0b", "accentink": "#1a1300", "accentdark": "#b45309"}}], "modes": [{"id": "trivia", "name": "Christmas Trivia", "icon": "🎓", "type": "trivia", "desc": "Multiple choice questions. Play in teams or solo.", "deck": [{"q": "In which country did the tradition of decorating a Christmas tree begin?", "o": ["Germany", "Norway", "England", "USA"], "a": 0}, {"q": "How many ghosts visit Scrooge after Jacob Marley in 'A Christmas Carol'?", "o": ["Two", "Three", "Four", "Five"], "a": 1}, {"q": "Who wrote 'A Christmas Carol'?", "o": ["Mark Twain", "Charles Dickens", "Jane Austen", "Lewis Carroll"], "a": 1}, {"q": "In 'Home Alone', where is Kevin's family flying to?", "o": ["London", "Rome", "Paris", "Miami"], "a": 2}, {"q": "What is Kevin's last name in 'Home Alone'?", "o": ["McCallister", "Griswold", "Bailey", "Parker"], "a": 0}, {"q": "Which of these is NOT one of Santa's reindeer?", "o": ["Comet", "Vixen", "Rocket", "Prancer"], "a": 2}, {"q": "In 'Elf', Buddy's four main food groups are candy, candy canes, candy corn and...", "o": ["Chocolate", "Syrup", "Cookies", "Marshmallows"], "a": 1}, {"q": "What is the name of the Grinch's dog?", "o": ["Max", "Buddy", "Rex", "Spot"], "a": 0}, {"q": "Where does the Grinch live?", "o": ["Mount Crumpit", "Whoville", "North Pole", "Mount Snowdon"], "a": 0}, {"q": "How many sizes did the Grinch's heart grow?", "o": ["One", "Two", "Three", "Ten"], "a": 2}, {"q": "Which country sends London a Christmas tree for Trafalgar Square every year?", "o": ["Sweden", "Norway", "Finland", "Denmark"], "a": 1}, {"q": "The poinsettia plant is native to which country?", "o": ["Brazil", "Spain", "Mexico", "India"], "a": 2}, {"q": "Who wrote and sang the original 'Feliz Navidad'?", "o": ["Julio Iglesias", "José Feliciano", "Ricky Martin", "Marc Anthony"], "a": 1}, {"q": "Add up every gift in 'The Twelve Days of Christmas'. How many are there?", "o": ["78", "144", "364", "365"], "a": 2}, {"q": "On the fifth day of Christmas, what was given?", "o": ["Five gold rings", "Five geese", "Five swans", "Five pipers"], "a": 0}, {"q": "What was the original title of the poem known as 'Twas the Night Before Christmas'?", "o": ["A Visit from St. Nicholas", "Santa's Night", "The Night Before", "Christmas Eve"], "a": 0}, {"q": "On which date is Boxing Day?", "o": ["December 24", "December 26", "December 31", "January 6"], "a": 1}, {"q": "Which fast-food meal is a popular Christmas tradition in Japan?", "o": ["McDonald's", "Pizza", "KFC", "Sushi"], "a": 2}, {"q": "In Alpine folklore, who punishes naughty children at Christmas?", "o": ["Krampus", "Jack Frost", "Gremlin", "Yeti"], "a": 0}, {"q": "In 'The Polar Express', what is the first gift of Christmas?", "o": ["A teddy bear", "A sleigh bell", "A train ticket", "A snow globe"], "a": 1}, {"q": "What is the name of George Bailey's guardian angel in 'It's a Wonderful Life'?", "o": ["Gabriel", "Clarence", "Harry", "Joseph"], "a": 1}, {"q": "In 'It's a Wonderful Life', what happens every time a bell rings?", "o": ["It snows", "An angel gets his wings", "Santa appears", "A wish comes true"], "a": 1}, {"q": "In 'Die Hard', what is the name of the building?", "o": ["Nakatomi Plaza", "Trump Tower", "Empire Plaza", "Stark Tower"], "a": 0}, {"q": "Which US state was the first to make Christmas a legal holiday, in 1836?", "o": ["New York", "Alabama", "Texas", "Virginia"], "a": 1}, {"q": "In which year did Christmas become a US federal holiday?", "o": ["1776", "1870", "1918", "1950"], "a": 1}, {"q": "Which song is the best-selling single of all time?", "o": ["Jingle Bells", "White Christmas", "Last Christmas", "Silent Night"], "a": 1}, {"q": "In which year was 'All I Want for Christmas Is You' by Mariah Carey released?", "o": ["1989", "1994", "1999", "2004"], "a": 1}, {"q": "How many points does a snowflake usually have?", "o": ["Four", "Five", "Six", "Eight"], "a": 2}, {"q": "Which reindeer's name means 'lightning' in German?", "o": ["Donner", "Blitzen", "Dasher", "Cupid"], "a": 1}, {"q": "Which reindeer's name means 'thunder'?", "o": ["Donner", "Comet", "Dancer", "Vixen"], "a": 0}, {"q": "St. Nicholas was a bishop in a town that is now in which country?", "o": ["Greece", "Italy", "Turkey", "Russia"], "a": 2}, {"q": "How does Sinterklaas arrive in the Netherlands?", "o": ["By sleigh", "By steamboat", "By train", "By hot air balloon"], "a": 1}, {"q": "Who plays Santa in 'The Santa Clause' (1994)?", "o": ["Tim Allen", "Steve Martin", "Robin Williams", "Chevy Chase"], "a": 0}, {"q": "Who composed the music for 'The Nutcracker' ballet?", "o": ["Mozart", "Beethoven", "Tchaikovsky", "Bach"], "a": 2}, {"q": "What was Scrooge's dead business partner called?", "o": ["Bob Cratchit", "Jacob Marley", "Fred", "Fezziwig"], "a": 1}, {"q": "What is Tiny Tim's father's name?", "o": ["Bob Cratchit", "Ebenezer", "Jacob", "Peter"], "a": 0}, {"q": "What do children in the UK often leave out for Father Christmas?", "o": ["Milk and cookies", "Mince pie and sherry", "Tea and scones", "Hot cocoa"], "a": 1}, {"q": "How many reindeer pull Santa's sleigh, counting Rudolph?", "o": ["Six", "Eight", "Nine", "Twelve"], "a": 2}, {"q": "In Australia, Christmas falls in which season?", "o": ["Winter", "Spring", "Summer", "Autumn"], "a": 2}, {"q": "How do you say 'Merry Christmas' in French?", "o": ["Feliz Navidad", "Joyeux Noël", "Buon Natale", "Frohe Weihnachten"], "a": 1}, {"q": "'Buon Natale' means Merry Christmas in which language?", "o": ["Spanish", "Portuguese", "Italian", "Romanian"], "a": 2}, {"q": "Who plays Buddy in 'Elf'?", "o": ["Will Ferrell", "Jack Black", "Adam Sandler", "Ben Stiller"], "a": 0}, {"q": "Who played the Grinch in the 2000 live-action movie?", "o": ["Jim Carrey", "Mike Myers", "Eddie Murphy", "Robin Williams"], "a": 0}, {"q": "Who plays Scrooge in 'The Muppet Christmas Carol'?", "o": ["Michael Caine", "Patrick Stewart", "Bill Murray", "Tim Curry"], "a": 0}, {"q": "What is the family name in 'National Lampoon's Christmas Vacation'?", "o": ["Griswold", "Bailey", "McCallister", "Parker"], "a": 0}, {"q": "In 'Jingle All the Way', what toy is the dad desperate to buy?", "o": ["Buzz Lightyear", "Turbo-Man", "Tickle Me Elmo", "Robo-Cop"], "a": 1}, {"q": "In 'Miracle on 34th Street', which department store hires Kris Kringle?", "o": ["Macy's", "Bloomingdale's", "Sears", "Gimbels"], "a": 0}, {"q": "In 'A Christmas Story', what does Ralphie want for Christmas?", "o": ["A bike", "A Red Ryder BB gun", "A puppy", "A sled"], "a": 1}, {"q": "In 'A Christmas Story', what does Flick's tongue get stuck to?", "o": ["A lamp post", "A flagpole", "A mailbox", "A fence"], "a": 1}, {"q": "Jack Skellington is the Pumpkin King of which town?", "o": ["Christmas Town", "Halloween Town", "Whoville", "Easter Town"], "a": 1}, {"q": "In the movie 'Klaus' (2019), what is the postman's name?", "o": ["Jesper", "Nils", "Lars", "Olaf"], "a": 0}, {"q": "In France, a 'bûche de Noël' is a...", "o": ["Christmas hat", "Log-shaped cake", "Wooden toy", "Carol"], "a": 1}, {"q": "Mistletoe grows on...", "o": ["The ground", "Other trees", "Rocks", "Water"], "a": 1}, {"q": "In 'The Holiday', the two women swap homes between Los Angeles and...", "o": ["Paris", "England", "Ireland", "New York"], "a": 1}, {"q": "In 'Elf', in which famous building does Buddy's dad work?", "o": ["Chrysler Building", "Empire State Building", "Rockefeller Center", "One World Trade"], "a": 1}, {"q": "Rudolph first appeared in 1939 in a booklet for which store?", "o": ["Macy's", "Montgomery Ward", "Sears", "Woolworth"], "a": 1}, {"q": "'Silent Night' was first written in which language?", "o": ["English", "Latin", "German", "French"], "a": 2}, {"q": "In which country was 'Silent Night' first performed, in 1818?", "o": ["Germany", "Austria", "Switzerland", "England"], "a": 1}, {"q": "In which city is the famous Rockefeller Center Christmas tree?", "o": ["Chicago", "Boston", "New York City", "Washington, D.C."], "a": 2}, {"q": "Which plant with red berries and spiky leaves is a Christmas classic?", "o": ["Ivy", "Holly", "Fern", "Clover"], "a": 1}, {"q": "What were the first artificial Christmas trees in Germany made from?", "o": ["Paper", "Goose feathers", "Wire", "Straw"], "a": 1}, {"q": "What color were candy canes originally?", "o": ["Red", "Green", "White", "Striped"], "a": 2}, {"q": "In 'Love Actually', most of the story takes place in which city?", "o": ["London", "Dublin", "Edinburgh", "Manchester"], "a": 0}, {"q": "How many doors does a typical Advent calendar have?", "o": ["12", "24", "25", "31"], "a": 1}, {"q": "What did the gingerbread house tradition grow popular from?", "o": ["A Grimm fairy tale", "A Disney film", "A Dickens novel", "A US TV show"], "a": 0}, {"q": "What is the main character's name in 'The Nightmare Before Christmas'?", "o": ["Jack", "Oogie", "Zero", "Sally"], "a": 0}, {"q": "Which drink is made with milk, sugar and eggs?", "o": ["Mulled wine", "Eggnog", "Hot toddy", "Wassail"], "a": 1}, {"q": "In 'Home Alone', what are the burglars called?", "o": ["The Wet Bandits", "The Snow Thieves", "The Sticky Bandits", "The Night Crew"], "a": 0}, {"q": "What is the name of Santa's wife?", "o": ["Mrs. Claus", "Mrs. Frost", "Mrs. Nick", "Mrs. Kringle-Frost"], "a": 0}, {"q": "What comes down the chimney on Christmas Eve, according to legend?", "o": ["The Easter Bunny", "Santa Claus", "The Tooth Fairy", "Jack Frost"], "a": 1}]}, {"id": "charades", "name": "Charades & Pictionary", "icon": "🎭", "type": "prompt", "desc": "Act it out or draw it in 60 seconds. Only the player peeks.", "deck": ["Wrapping a present", "Building a snowman", "Ice skating", "Decorating the tree", "Santa stuck in a chimney", "Reindeer", "Snowball fight", "Gingerbread house", "Drinking hot cocoa", "Ugly Christmas sweater", "Candy cane", "Tangled Christmas lights", "Opening a bad gift", "Kiss under the mistletoe", "Sledding", "Christmas caroling", "Writing a letter to Santa", "The Grinch stealing presents", "Nutcracker", "Snow angel", "Sitting by the fireplace", "Hanging a stocking", "Sleigh ride", "Polar bear", "Penguin", "Christmas morning", "Baking cookies", "Eating too much turkey", "Frosty the Snowman", "Rudolph", "Snowflake", "Breaking an ornament", "Toy soldier", "Santa's workshop", "Leaving cookies for Santa", "Catching Santa in the act", "Shoveling snow", "Cutting down a tree", "Slipping on ice", "Christmas pageant", "Last-minute shopping", "Wrapping paper everywhere", "Advent calendar", "Office Christmas party", "Secret Santa", "Snow globe", "Igloo", "Ski lift", "Fruitcake", "Eggnog", "Christmas pajamas", "Kids waking up at 5 a.m.", "Dad putting lights on the roof", "Family photo", "Toy train", "Jack-in-the-box", "Teddy bear", "Angel on top of the tree", "North Pole", "Elf making toys", "Mrs. Claus", "Melting snowman", "Carolers at the door", "Home Alone", "Elf (the movie)", "The Polar Express", "A Christmas Story", "Jingle All the Way", "Die Hard", "Christmas Vacation", "Hot chocolate with marshmallows", "Making a wish list", "Shaking a present", "Hiding presents", "Mistletoe", "Christmas cracker", "Stuffing the turkey", "Falling asleep after dinner", "Jingle bells", "Santa's sleigh"]}, {"id": "likely", "name": "Who Is Most Likely To", "icon": "👉", "type": "simple", "desc": "Count to three and everyone points at someone.", "deck": ["Who is most likely to open a present early?", "Who is most likely to fall asleep before midnight?", "Who is most likely to eat all the Christmas cookies?", "Who is most likely to cry at a Christmas movie?", "Who is most likely to wrap gifts at the last minute?", "Who is most likely to re-gift a present?", "Who is most likely to wear the ugliest sweater?", "Who is most likely to sing carols the loudest?", "Who is most likely to burn the Christmas dinner?", "Who is most likely to get lost while shopping?", "Who is most likely to forget someone's gift?", "Who is most likely to start decorating in October?", "Who is most likely to get tangled in the lights?", "Who is most likely to fall asleep on the couch after dinner?", "Who is most likely to try to catch Santa?", "Who is most likely to win a snowball fight?", "Who is most likely to buy themselves a present?", "Who is most likely to break an ornament?", "Who is most likely to eat the cookies left for Santa?", "Who is most likely to watch Christmas movies all day?", "Who is most likely to be on the naughty list?", "Who is most likely to cheat at a board game?", "Who is most likely to spend too much on gifts?", "Who is most likely to make a snowman with a funny face?", "Who is most likely to wake everyone up on Christmas morning?", "Who is most likely to give the best hugs?", "Who is most likely to dance to Christmas music?", "Who is most likely to lose the TV remote?", "Who is most likely to ask for seconds of dessert?", "Who is most likely to become one of Santa's elves?", "Who is most likely to shake every present?", "Who is most likely to guess what their gift is?", "Who is most likely to fall on the ice?", "Who is most likely to take 100 photos of the tree?", "Who is most likely to sneak a taste before dinner?", "Who is most likely to wear Christmas pajamas all day?", "Who is most likely to build the best gingerbread house?", "Who is most likely to forget where they hid the presents?", "Who is most likely to tell the same story again this year?", "Who is most likely to start a pillow fight?", "Who is most likely to give the most thoughtful gift?", "Who is most likely to fall asleep in a funny position?", "Who is most likely to cry when opening a gift?", "Who is most likely to wear a Santa hat to the store?", "Who is most likely to go caroling in the snow?"]}, {"id": "wyr", "name": "Would You Rather", "icon": "🤔", "type": "simple", "desc": "Everyone picks a side and explains why.", "deck": ["Would you rather be Santa or one of his elves?", "Would you rather have a white Christmas or a beach Christmas?", "Would you rather eat only cookies or only candy canes for a day?", "Would you rather build a snowman or have a snowball fight?", "Would you rather get one big present or ten small ones?", "Would you rather ride in Santa's sleigh or on the Polar Express?", "Would you rather have a nose like Rudolph or ears like an elf?", "Would you rather wrap every present or untangle every light?", "Would you rather live at the North Pole or in a gingerbread house?", "Would you rather sing a solo carol or dance in front of everyone?", "Would you rather open presents on Christmas Eve or Christmas morning?", "Would you rather wear an ugly sweater all week or a Santa beard for a day?", "Would you rather have hot cocoa or eggnog forever?", "Would you rather be a snowman that never melts or a reindeer that can fly?", "Would you rather skip Christmas dinner or skip Christmas presents?", "Would you rather have Christmas every month or a birthday every week?", "Would you rather decorate the tree or bake the cookies?", "Would you rather find coal in your stocking or no stocking at all?", "Would you rather meet Santa or meet the Grinch?", "Would you rather have a talking snowman or a talking reindeer?", "Would you rather go sledding or ice skating?", "Would you rather watch Christmas movies or play board games all day?", "Would you rather give gifts or receive gifts?", "Would you rather have a tiny tree or a giant tree?", "Would you rather live in a snow globe or a gingerbread house?", "Would you rather eat fruitcake or Brussels sprouts?", "Would you rather have a real tree or a fake tree?", "Would you rather wake up at 5 a.m. on Christmas or sleep until noon?", "Would you rather have elf shoes forever or a Santa hat forever?", "Would you rather wrap with newspaper or with no tape?", "Would you rather be stuck in a chimney or stuck on a roof?", "Would you rather have snow inside or summer outside?", "Would you rather get socks every year or never get a gift again?", "Would you rather see real flying reindeer or a real snowman?", "Would you rather have Christmas lunch at grandma's or at a fancy restaurant?", "Would you rather sing Jingle Bells or Silent Night out loud?", "Would you rather find the perfect gift or receive the perfect gift?", "Would you rather spend Christmas in a cabin or in a big city?", "Would you rather have candy cane hair or gingerbread skin?", "Would you rather be on the nice list or have the most presents?"]}, {"id": "five", "name": "Quick Five", "icon": "⏱️", "type": "timer", "secs": 30, "desc": "Name 5 things before the timer runs out.", "deck": ["Name 5 of Santa's reindeer", "Name 5 Christmas movies", "Name 5 things you hang on a tree", "Name 5 Christmas songs", "Name 5 things that are red", "Name 5 Christmas foods", "Name 5 things you find in a stocking", "Name 5 winter sports", "Name 5 things made of snow or ice", "Name 5 toys", "Name 5 cookies", "Name 5 things in Santa's workshop", "Name 5 cold countries", "Name 5 things that sparkle", "Name 5 desserts", "Name 5 animals that live where it snows", "Name 5 things you can wrap", "Name 5 words that rhyme with 'snow'", "Name 5 Christmas characters", "Name 5 warm drinks", "Name 5 things that are green", "Name 5 things you do on Christmas Eve", "Name 5 board games", "Name 5 things you wear in winter", "Name 5 things that smell like Christmas", "Name 5 gifts for a grandparent", "Name 5 things in a kitchen", "Name 5 sounds of Christmas", "Name 5 ways to say thank you", "Name 5 things on a holiday table", "Name 5 sweets", "Name 5 things that light up", "Name 5 family traditions", "Name 5 things at the North Pole", "Name 5 cartoon characters"]}, {"id": "emoji", "name": "Guess the Movie", "icon": "🎬", "type": "reveal", "desc": "Guess the Christmas movie from the emojis.", "deck": [{"q": "🏠👦🏻🧳✈️", "a": "Home Alone"}, {"q": "🧝‍♂️🍝🍬🗽", "a": "Elf"}, {"q": "💚😠🎁🏔️", "a": "How the Grinch Stole Christmas"}, {"q": "🚂❄️🎫🔔", "a": "The Polar Express"}, {"q": "⛄🎩✨", "a": "Frosty the Snowman"}, {"q": "🦌🔴👃", "a": "Rudolph the Red-Nosed Reindeer"}, {"q": "👻👻👻💰👴", "a": "A Christmas Carol"}, {"q": "🎅📜🧔‍♂️", "a": "The Santa Clause"}, {"q": "🏢🔫🎄", "a": "Die Hard"}, {"q": "🚗🏠💡🎄⚡", "a": "Christmas Vacation"}, {"q": "🔫👓🎁🧒", "a": "A Christmas Story"}, {"q": "💀🎃🎄", "a": "The Nightmare Before Christmas"}, {"q": "❤️🇬🇧📋", "a": "Love Actually"}, {"q": "🏡🔁✈️💔", "a": "The Holiday"}, {"q": "👼🔔🌉", "a": "It's a Wonderful Life"}, {"q": "🦸‍♂️🧸🛒🏃‍♂️", "a": "Jingle All the Way"}, {"q": "🐸🎩👴🎄", "a": "The Muppet Christmas Carol"}, {"q": "📮✉️🎅🧔", "a": "Klaus"}, {"q": "🩰🥜👑🐭", "a": "The Nutcracker"}, {"q": "🏬🎅⚖️", "a": "Miracle on 34th Street"}]}]};
+const K = 'rcd.games.' + C.id;
+let S = {theme: C.themes[0].id, teams: false, team: [{n:'Team 1', s:0},{n:'Team 2', s:0}], cur: 0, sip: true, decks: {}, age: false};
+try { Object.assign(S, JSON.parse(localStorage.getItem(K) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sip = s => !C.adult ? s : String(s).replace(/\{D\}/g, S.sip ? 'Drink' : 'Take a point').replace(/\{d\}/g, S.sip ? 'drink' : 'take a point');
+let VIEW = 'home', MODE = null, CARD = null, STEP = 0, TIMER = null, TLEFT = 0;
+
+function applyTheme() {
+  const t = C.themes.find(x => x.id === S.theme) || C.themes[0];
+  for (const [k, v] of Object.entries(t.vars)) document.documentElement.style.setProperty('--' + k, v);
+  document.querySelector('meta[name=theme-color]').content = t.vars.bg;
+  SNOW = t.snow;
+}
+function shuffle(n) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function draw(key, len) {
+  let d = S.decks[key];
+  if (!d || d.order.length !== len) d = S.decks[key] = {order: shuffle(len), pos: 0};
+  if (d.pos >= len) { d.order = shuffle(len); d.pos = 0; toast('Deck reshuffled'); }
+  const i = d.order[d.pos++]; save(); return i;
+}
+function left(key, len) { const d = S.decks[key]; return d ? Math.max(0, len - d.pos) : len; }
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 1600); }
+function vib(n) { try { navigator.vibrate && navigator.vibrate(n); } catch (e) {} }
+
+function home() {
+  VIEW = 'home'; stopTimer();
+  const scoring = C.modes.some(m => ['trivia','prompt','reveal'].includes(m.type));
+  $('#app').innerHTML = `
+  <div class="top"><div><div class="kicker">${esc(C.kicker)}</div><h1>${esc(C.title)}</h1></div>
+  <button class="iconbtn" data-a="themes" aria-label="Change design">🎨</button></div>
+  <p class="sub">${esc(C.sub)}</p>
+  <div class="grid">${C.modes.map(m => `<button class="tile" data-a="mode" data-m="${m.id}"><span class="ic">${m.icon}</span><b>${esc(m.name)}</b><small>${esc(sip(m.desc))}</small></button>`).join('')}</div>
+  ${scoring ? `<div class="panel"><div class="row"><div><h3>Teams & scores</h3><small style="font-weight:700;opacity:.7">Keep score in Trivia, Charades and Guess the Movie</small></div><button class="switch ${S.teams ? 'on' : ''}" data-a="teams" aria-label="Teams"></button></div>
+  ${S.teams ? `<div class="teams">${S.team.map((t, i) => `<div class="team"><input value="${esc(t.n)}" data-i="${i}" aria-label="Team name"><span class="sc">${t.s}</span>${S.team.length > 2 ? `<button class="pill" data-a="rmteam" data-i="${i}">✕</button>` : ''}</div>`).join('')}
+  <div class="row">${S.team.length < 6 ? '<button class="pill" data-a="addteam">+ Add team</button>' : '<span></span>'}<button class="pill" data-a="resetsc">Reset scores</button></div></div>` : ''}</div>` : ''}
+  ${C.adult ? `<div class="panel"><div class="row"><div><h3>Sip mode</h3><small style="font-weight:700;opacity:.7">${S.sip ? 'Cards say “drink”.' : 'No alcohol: cards say “take a point” instead.'}</small></div><button class="switch ${S.sip ? 'on' : ''}" data-a="sip" aria-label="Sip mode"></button></div></div>` : ''}
+  <div class="panel how"><h3>How to play</h3>${C.how.map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+  $('#app').querySelectorAll('.team input').forEach(inp => inp.oninput = e => { S.team[+e.target.dataset.i].n = e.target.value || 'Team'; save(); });
+  window.scrollTo(0, 0);
+}
+
+function teamChips() {
+  if (!S.teams || !['trivia','prompt','reveal'].includes(MODE.type)) return '';
+  return `<div class="chips">${S.team.map((t, i) => `<span class="chip ${i === S.cur ? 'cur' : ''}">${esc(t.n)} · ${t.s}</span>`).join('')}</div>`;
+}
+function nextTeam() { if (S.teams) { S.cur = (S.cur + 1) % S.team.length; save(); } }
+function point() { if (S.teams) { S.team[S.cur].s++; save(); confetti(.6); } }
+
+function play(id) { MODE = C.modes.find(m => m.id === id); VIEW = 'play'; newCard(); }
+function newCard() {
+  stopTimer(); STEP = 0;
+  if (MODE.type === 'truthdare') { CARD = null; }
+  else { const i = draw(MODE.id, MODE.deck.length); CARD = MODE.deck[i]; }
+  render(true);
+}
+function render(deal) {
+  const m = MODE;
+  const len = m.type === 'truthdare' ? m.truth.length + m.dare.length : m.deck.length;
+  const rem = m.type === 'truthdare' ? left(m.id + 't', m.truth.length) + left(m.id + 'd', m.dare.length) : left(m.id, len);
+  let card = '', acts = '';
+  const cur = S.teams && ['trivia','prompt','reveal'].includes(m.type) ? `<div class="tag">${esc(S.team[S.cur].n)}'s turn</div>` : '';
+  if (m.type === 'simple' || m.type === 'timer') {
+    card = `<div class="card ${deal ? 'deal' : ''}"><span class="corner c1">${C.c1}</span><span class="corner c2">${C.c2}</span><div class="txt">${esc(sip(CARD))}</div>${m.type === 'timer' ? `<div class="timer" id="tm">${STEP ? TLEFT : m.secs}</div>` : ''}</div>`;
+    acts = m.type === 'timer' && !STEP ? `<button class="btn ghost" data-a="start">▶ Start ${m.secs}s</button><button class="btn" data-a="next">Next card →</button>` : `<button class="btn big" data-a="next">Next card →</button>`;
+  } else if (m.type === 'trivia') {
+    card = `<div class="card ${deal ? 'deal' : ''}" style="min-height:auto;padding-top:${cur ? 58 : 30}px">${cur}<div class="txt" style="font-size:clamp(22px,5.4vw,36px)">${esc(CARD.q)}</div></div>
+    <div class="opts">${CARD.o.map((o, i) => `<button class="opt ${STEP ? (i === CARD.a ? 'ok' : (i === STEP - 1 ? 'no' : '')) : ''}" data-a="pick" data-i="${i}" ${STEP ? 'disabled' : ''}>${'ABCD'[i]}. ${esc(o)}</button>`).join('')}</div>`;
+    acts = STEP ? `<button class="btn big" data-a="next">Next question →</button>` : `<button class="btn ghost big" data-a="showans">Show answer</button>`;
+  } else if (m.type === 'prompt') {
+    if (!STEP) { card = `<div class="card ${deal ? 'deal' : ''}">${cur}<div class="peek">🤫 Only the player looks!</div><p style="font-weight:800;opacity:.75">Pass the phone, then tap to peek.</p></div>`; acts = `<button class="btn big" data-a="peek">Tap to peek 👀</button>`; }
+    else { const how = CARD.length % 2 ? 'Act it out' : 'Draw it';
+      card = `<div class="card">${cur || `<div class="tag">${how}</div>`}<div class="txt">${esc(CARD)}</div><div style="font-weight:900;margin-top:10px;opacity:.75">${cur ? how + ' · ' : ''}No talking!</div><div class="timer" id="tm">${STEP === 2 ? TLEFT : 60}</div></div>`;
+      acts = STEP === 1 ? `<button class="btn ghost" data-a="skip">Skip</button><button class="btn" data-a="start">▶ Start 60s</button>` : `<button class="btn ghost" data-a="skip">Skip</button><button class="btn" data-a="got">Got it! ✓</button>`; }
+  } else if (m.type === 'reveal') {
+    card = `<div class="card ${deal ? 'deal' : ''}">${cur}<div class="emo">${esc(CARD.q)}</div>${STEP ? `<div class="ans">${esc(CARD.a)}</div>` : ''}</div>`;
+    acts = STEP ? (S.teams ? `<button class="btn ghost" data-a="skip">Missed it</button><button class="btn" data-a="got">Got it! ✓</button>` : `<button class="btn big" data-a="next">Next →</button>`) : `<button class="btn big" data-a="reveal">Show the answer</button>`;
+  } else if (m.type === 'truthdare') {
+    if (!CARD) { card = `<div class="td"><button data-a="truth" style="background:var(--card);color:var(--cardink)">Truth</button><button data-a="dare" style="background:var(--accent);color:var(--accentink)">Dare</button></div><p style="text-align:center;font-weight:800;opacity:.85;margin-top:18px">${esc(sip("Chicken out? {D} twice."))}</p>`; acts = ''; }
+    else card = `<div class="card ${deal ? 'deal' : ''}"><div class="tag">${CARD.k}</div><div class="txt">${esc(sip(CARD.t))}</div></div>`, acts = `<button class="btn big" data-a="tdnext">Next player →</button>`;
+  }
+  $('#app').innerHTML = `<div class="bar"><button class="iconbtn" data-a="home" aria-label="Back">←</button><div class="t"><b>${m.icon} ${esc(m.name)}</b><span>${rem} cards left in this deck</span></div><button class="iconbtn" data-a="themes" aria-label="Change design">🎨</button></div>
+  ${teamChips()}<div class="stage">${card}</div><div class="actions">${acts}</div>`;
+}
+function startTimer(secs, done) {
+  stopTimer(); TLEFT = secs; const el = () => $('#tm');
+  TIMER = setInterval(() => { TLEFT--; const e = el(); if (e) { e.textContent = TLEFT; e.classList.toggle('low', TLEFT <= 5); } if (TLEFT <= 5 && TLEFT > 0) vib(40);
+    if (TLEFT <= 0) { stopTimer(); vib([200, 100, 200]); const e2 = el(); if (e2) e2.textContent = "Time's up!"; done && done(); } }, 1000);
+}
+function stopTimer() { if (TIMER) clearInterval(TIMER); TIMER = null; }
+
+function themes() {
+  const d = document.createElement('div'); d.className = 'sheet';
+  d.innerHTML = `<div class="in"><h2>Pick a design</h2><div class="themes">${C.themes.map(t => `<button class="th ${t.id === S.theme ? 'sel' : ''}" data-t="${t.id}" style="background:${t.vars.bg};background-image:${t.vars.pat};background-size:${t.vars.patsize || 'auto'};color:${t.vars.title}"><span style="background:${t.vars.card};color:${t.vars.cardink};padding:4px 8px;border-radius:10px">${esc(t.name)}</span></button>`).join('')}</div><button class="btn big" style="margin-top:16px" data-close>Done</button></div>`;
+  d.onclick = e => { const t = e.target.closest('[data-t]'); if (t) { S.theme = t.dataset.t; save(); applyTheme(); d.querySelectorAll('.th').forEach(x => x.classList.toggle('sel', x === t)); }
+    if (e.target === d || e.target.closest('[data-close]')) d.remove(); };
+  document.body.appendChild(d);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+  if (a === 'mode') play(b.dataset.m);
+  else if (a === 'home') home();
+  else if (a === 'themes') themes();
+  else if (a === 'teams') { S.teams = !S.teams; save(); home(); }
+  else if (a === 'addteam') { S.team.push({n: 'Team ' + (S.team.length + 1), s: 0}); save(); home(); }
+  else if (a === 'rmteam') { S.team.splice(+b.dataset.i, 1); S.cur = 0; save(); home(); }
+  else if (a === 'resetsc') { S.team.forEach(t => t.s = 0); S.cur = 0; save(); home(); }
+  else if (a === 'sip') { S.sip = !S.sip; save(); home(); }
+  else if (a === 'next') { if (['trivia','reveal'].includes(MODE.type)) nextTeam(); newCard(); }
+  else if (a === 'pick') { const i = +b.dataset.i; STEP = i + 1; if (i === CARD.a) { point(); vib(30); } else vib([60, 40, 60]); render(); }
+  else if (a === 'showans') { STEP = 99; render(); }
+  else if (a === 'peek') { STEP = 1; render(); }
+  else if (a === 'start') { STEP = MODE.type === 'prompt' ? 2 : 1; render(); startTimer(MODE.type === 'prompt' ? 60 : MODE.secs); }
+  else if (a === 'got') { point(); nextTeam(); newCard(); }
+  else if (a === 'skip') { nextTeam(); newCard(); }
+  else if (a === 'reveal') { STEP = 1; render(); }
+  else if (a === 'truth' || a === 'dare') { const k = a === 'truth' ? 't' : 'd'; const arr = a === 'truth' ? MODE.truth : MODE.dare; CARD = {k: a === 'truth' ? 'Truth' : 'Dare', t: arr[draw(MODE.id + k, arr.length)]}; render(true); }
+  else if (a === 'tdnext') { CARD = null; render(true); }
+});
+
+// confetti
+const fx = $('#fx'), g = fx.getContext('2d'); let P = [];
+function confetti(p = 1) { const W = fx.width = innerWidth, H = fx.height = innerHeight; const cols = C.confetti;
+  for (let i = 0; i < 140 * p; i++) P.push({x: W / 2, y: H * .35, vx: (Math.random() - .5) * 16, vy: -Math.random() * 14 - 4, r: Math.random() * 6 + 4, c: cols[i % cols.length], a: Math.random() * 6, life: 120});
+  if (P.length <= 140 * p + 1) requestAnimationFrame(tick); }
+function tick() { g.clearRect(0, 0, fx.width, fx.height); P.forEach(q => { q.x += q.vx; q.y += q.vy; q.vy += .45; q.vx *= .99; q.a += .2; q.life--; g.save(); g.translate(q.x, q.y); g.rotate(q.a); g.fillStyle = q.c; g.fillRect(-q.r, -q.r / 2, q.r * 2, q.r); g.restore(); }); P = P.filter(q => q.life > 0 && q.y < fx.height + 40); if (P.length) requestAnimationFrame(tick); else g.clearRect(0, 0, fx.width, fx.height); }
+
+// snow
+let SNOW = 0; const sc = $('#snow'), sg = sc.getContext('2d'); let F = [];
+function snowInit() { sc.width = innerWidth; sc.height = innerHeight; F = Array.from({length: 70}, () => ({x: Math.random() * sc.width, y: Math.random() * sc.height, r: Math.random() * 2.6 + 1, s: Math.random() * .8 + .3, w: Math.random() * 6})); }
+function snow() { sg.clearRect(0, 0, sc.width, sc.height); if (SNOW) { sg.fillStyle = SNOW; F.forEach(f => { f.y += f.s; f.w += .02; f.x += Math.sin(f.w) * .4; if (f.y > sc.height) { f.y = -5; f.x = Math.random() * sc.width; } sg.beginPath(); sg.arc(f.x, f.y, f.r, 0, 7); sg.fill(); }); } requestAnimationFrame(snow); }
+addEventListener('resize', snowInit); snowInit(); snow();
+
+applyTheme(); home();
+if (C.adult && !S.age) { const d = document.createElement('div'); d.className = 'gate'; d.innerHTML = `<div class="in"><div style="font-size:54px">🔞</div><h2>21+ only</h2><p style="font-weight:700;line-height:1.4">This game has adult humor, swearing and drinking prompts. Play responsibly and never drink and drive.</p><button class="btn big" data-ok>I'm 21 or older</button></div>`;
+  d.querySelector('[data-ok]').onclick = () => { S.age = true; save(); d.remove(); }; document.body.appendChild(d); }
+</script>
+</body>
+</html>
